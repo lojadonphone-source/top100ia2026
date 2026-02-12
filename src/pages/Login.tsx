@@ -228,7 +228,7 @@ export default function Login() {
                     asChild
                   >
                     <a
-                      href="https://wa.me/5549991287685?text=quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acesso"
+                      href="https://wa.me/5549991287685?text=quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20acesso%20as%20melhores%20ferramentas%20de%20ia%202026"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

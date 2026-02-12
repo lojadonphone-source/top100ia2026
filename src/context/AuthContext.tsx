@@ -15,6 +15,20 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
+// Define the valid credentials as specified in the requirements
+const VALID_CREDENTIALS = [
+  { user: 'acesso2026_01', pass: 'T9x!L3p#Q7m' },
+  { user: 'iaelite_02', pass: 'R4v@K8z$N2y' },
+  { user: 'topia_user03', pass: 'M7q!W2s#X9a' },
+  { user: 'acessoVip_04', pass: 'Z8n@P4t$L6r' },
+  { user: 'iapremium05', pass: 'B3x!F9k#Q1v' },
+  { user: 'arsenalIA_06', pass: 'C6m@T2y$H8p' },
+  { user: 'hubia_07', pass: 'V1r!N7z#K4s' },
+  { user: 'acessoTop_08', pass: 'L9p@X3q$M5t' },
+  { user: 'superIA_09', pass: 'D2k!R8v#Z6n' },
+  { user: 'ia2026_master10', pass: 'H7y@C1m$P4x' },
+]
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -29,21 +43,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = (username: string, pass: string) => {
-    // Hardcoded credentials logic: user1/pass1 through user10/pass10
-    // Check if username matches pattern user1...user10
-    const match = username.match(/^user(\d+)$/)
+    // Find if the provided username and password match any valid credential
+    const isValid = VALID_CREDENTIALS.some(
+      (cred) => cred.user === username && cred.pass === pass,
+    )
 
-    if (match) {
-      const num = parseInt(match[1], 10)
-      // Check if user number is between 1 and 10
-      if (num >= 1 && num <= 10) {
-        // Check if password matches pass{num}
-        if (pass === `pass${num}`) {
-          setIsAuthenticated(true)
-          localStorage.setItem('isAuthenticated', 'true')
-          return true
-        }
-      }
+    if (isValid) {
+      setIsAuthenticated(true)
+      localStorage.setItem('isAuthenticated', 'true')
+      return true
     }
 
     return false
